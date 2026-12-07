@@ -1,0 +1,320 @@
+/* ============================================================
+   Google Antigravity — Claude Version
+   Stylesheet: matches the original antigravity.google auth page
+   ============================================================ */
+
+:root {
+  --ink:       #1f1f1f;
+  --muted:     #5f6368;
+  --link:      #1a73e8;
+  --font-ui:   "Google Sans Flex", "Google Sans", "Product Sans",
+               "Segoe UI", Roboto, Arial, sans-serif;
+  --font-code: "Google Sans Code", "SFMono-Regular", Consolas,
+               "Liberation Mono", monospace;
+
+  /* Particle canvas background — matches Three.js scene.background */
+  --bg-light: #ffffff;
+  --bg-dark:  #000000;
+}
+
+/* ── Reset ────────────────────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;        /* particles fill the viewport — no scroll */
+  background: var(--bg-light);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── Particle container ───────────────────────────────────────────────────── */
+
+.particles-container {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  /* pointer-events default is auto — the raycaster needs to track the mouse */
+}
+
+.particles-container canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── UI stage (above the canvas) ──────────────────────────────────────────── */
+
+.stage {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 32px 24px;
+  /* pointer-events default (auto) so mouse moves register on the page → raycaster picks them up */
+}
+
+/* ── Auth card ────────────────────────────────────────────────────────────── */
+
+.auth {
+  width: min(680px, 92vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;   /* restore clicks on interactive elements */
+  user-select: none;
+}
+
+/* ── Brand ───────────────────────────────────────────────────────────────── */
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.brand-icon {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  margin-top: 2px;
+}
+
+.brand-name {
+  margin: 0;
+  font-size: clamp(32px, 4.3vw, 48px);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.8px;
+  font-stretch: 102%;
+  color: #202124;
+  white-space: nowrap;
+}
+
+/* ── Subtitle ─────────────────────────────────────────────────────────────── */
+
+.subtitle {
+  margin: 26px 0 0;
+  font-size: clamp(15px, 1.4vw, 20px);
+  line-height: 1.4;
+  font-weight: 400;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ── Code box ─────────────────────────────────────────────────────────────── */
+
+.code-box {
+  width: 100%;
+  height: 84px;
+  margin-top: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  border: 1.5px solid transparent;
+  border-radius: 26px;
+  background:
+    linear-gradient(180deg, #f3f6fb 0%, #fbfcfe 42%, #fafbfd 100%) padding-box,
+    linear-gradient(135deg, #e1e8f5 0%, #c9d4e7 45%, #dde5f3 100%) border-box;
+  box-shadow:
+    0 14px 28px rgba(60, 80, 140, 0.10),
+    0  2px  6px rgba(60, 80, 140, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(0px); /* intentionally 0 — matches original */
+}
+
+.code-text {
+  font-family: var(--font-code);
+  font-size: clamp(13px, 1.25vw, 17px);
+  letter-spacing: 0.2px;
+  color: #5b6068;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Copy button ──────────────────────────────────────────────────────────── */
+
+.copy-btn {
+  margin-top: 20px;
+  height: 58px;
+  padding: 0 42px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #2c2c2c 0%, #171717 100%);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 19px;
+  font-weight: 500;
+  letter-spacing: 0.1px;
+  cursor: pointer;
+  box-shadow:
+    0 14px 26px rgba(0, 0, 0, 0.20),
+    0  3px  8px rgba(0, 0, 0, 0.12);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.copy-btn:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(180deg, #343434 0%, #1d1d1d 100%);
+  box-shadow:
+    0 18px 30px rgba(0, 0, 0, 0.22),
+    0  4px 10px rgba(0, 0, 0, 0.14);
+}
+
+.copy-btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.copy-btn.is-copied {
+  background: #1e7d3c;
+  transition: background 0.15s ease;
+}
+
+/* ── Links row ────────────────────────────────────────────────────────────── */
+
+.links {
+  margin-top: 47px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 17px;
+}
+
+.link {
+  color: var(--link);
+  text-decoration: none;
+  font-weight: 400;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.link-divider {
+  color: #c7cbd2;
+  font-size: 15px;
+  transform: translateY(-1px);
+}
+
+/* ── Mobile adjustments ───────────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .auth {
+    width: 92vw;
+  }
+
+  .brand-icon {
+    width: 46px;
+    height: 46px;
+  }
+
+  .brand-name {
+    font-size: 30px;
+    letter-spacing: -0.5px;
+  }
+
+  .subtitle {
+    margin-top: 20px;
+  }
+
+  .code-box {
+    height: 68px;
+    border-radius: 20px;
+    margin-top: 20px;
+    padding: 0 16px;
+  }
+
+  .copy-btn {
+    height: 52px;
+    font-size: 17px;
+    padding: 0 32px;
+  }
+
+  .links {
+    margin-top: 30px;
+  }
+}
+
+/* ── Dark theme UI override (`?theme=dark`) ───────────────────────────────── */
+
+:root[data-theme="dark"] body,
+body.theme-dark {
+  background: var(--bg-dark);
+  color: #f1f3f4;
+}
+
+:root[data-theme="dark"] .brand-name,
+body.theme-dark .brand-name {
+  color: #f1f3f4;
+}
+
+:root[data-theme="dark"] .subtitle,
+body.theme-dark .subtitle {
+  color: #9aa0a6;
+}
+
+:root[data-theme="dark"] .code-box,
+body.theme-dark .code-box {
+  background:
+    linear-gradient(180deg, #1b1e26 0%, #14171d 100%) padding-box,
+    linear-gradient(135deg, rgba(113, 137, 255, 0.35) 0%, rgba(48, 116, 249, 0.16) 100%) border-box;
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+:root[data-theme="dark"] .code-text,
+body.theme-dark .code-text {
+  color: #e8eaed;
+}
+
+:root[data-theme="dark"] .copy-btn,
+body.theme-dark .copy-btn {
+  background: linear-gradient(180deg, #ffffff 0%, #e8eaed 100%);
+  color: #171717;
+  box-shadow:
+    0 14px 26px rgba(0, 0, 0, 0.45),
+    0  3px  8px rgba(0, 0, 0, 0.25);
+}
+
+:root[data-theme="dark"] .copy-btn:hover,
+body.theme-dark .copy-btn:hover {
+  background: #ffffff;
+}
+
+:root[data-theme="dark"] .copy-btn.is-copied,
+body.theme-dark .copy-btn.is-copied {
+  background: #22994b;
+  color: #ffffff;
+}
+
+:root[data-theme="dark"] .link,
+body.theme-dark .link {
+  color: #8ab4f8;
+}
+
+:root[data-theme="dark"] .link-divider,
+body.theme-dark .link-divider {
+  color: #494d56;
+}
+
+/* ── Reduced-motion override ──────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-btn {
+    transition: none;
+  }
+}

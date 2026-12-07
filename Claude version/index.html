@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Google Antigravity — Claude Version</title>
+  <link rel="icon" type="image/png" href="assets/antigravity-logo.png" />
+
+  <!-- Google fonts matching the original site -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,slnt,wdth,wght@8..144,-10..0,25..150,100..700&family=Google+Sans+Code&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css?v=4" />
+  <script>
+    if (new URLSearchParams(location.search).get("theme") === "dark") {
+      document.documentElement.dataset.theme = "dark";
+    }
+  </script>
+</head>
+<body>
+
+  <!--
+    .particles-container: fixed fullscreen layer behind all UI.
+    Three.js appends its <canvas> here via JS.
+    aria-hidden keeps screen readers from announcing the decorative canvas.
+  -->
+  <div class="particles-container" id="particles-container" aria-hidden="true"></div>
+
+  <!-- ───────────────── Main UI ───────────────── -->
+  <main class="stage">
+    <section class="auth">
+
+      <!-- Brand -->
+      <div class="brand">
+        <img class="brand-icon" src="assets/antigravity-logo.png" alt="" />
+        <h1 class="brand-name">Google Antigravity</h1>
+      </div>
+
+      <p class="subtitle">
+        Paste this code into your application to complete authentication:
+      </p>
+
+      <!-- Device code display -->
+      <div class="code-box">
+        <span class="code-text" id="device-code">d6e0679c5c5a0d618f37e478a9bb28c474c4608c</span>
+      </div>
+
+      <button class="copy-btn" id="copy-btn" type="button">Copy to Clipboard</button>
+
+      <nav class="links" aria-label="Resources">
+        <a href="#" class="link">Docs</a>
+        <span class="link-divider" aria-hidden="true">|</span>
+        <a href="#" class="link">Twitter</a>
+      </nav>
+
+    </section>
+  </main>
+
+  <!--
+    ES module — imports Three.js and shaders using relative paths.
+    No bundler required; works with any static file server or file:// in
+    modern browsers (Chrome / Edge / Firefox) if
+    --allow-file-access-from-files is set, or via a local HTTP server.
+  -->
+  <script type="module" src="main.js?v=4"></script>
+
+</body>
+</html>
